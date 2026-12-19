@@ -15,7 +15,7 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # Core Functionality
-  provider: ^6.1.2
+  provider: ^6.1.6
   shared_preferences: ^2.2.2
   intl: ^0.20.2
   characters: ^1.3.0
