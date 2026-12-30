@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:provider/provider.dart';
 import 'package:grove/l10n/app_localizations.dart';
@@ -62,12 +61,7 @@ class GroveApp extends StatelessWidget {
               theme: _buildTheme(gt),
               locale: settings.locale,
               supportedLocales: _supportedLocales,
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
               localeResolutionCallback: (deviceLocale, supported) {
                 if (deviceLocale == null) {
                   return const Locale('en');

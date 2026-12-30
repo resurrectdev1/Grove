@@ -1,3 +1,8 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - web/**
 include: package:flutter_lints/flutter.yaml
 
 linter:
@@ -7,7 +12,6 @@ linter:
     - always_declare_return_types
     - avoid_print
     - avoid_void_async
-    - unnecessary_await_in_return
     - use_build_context_synchronously
     - prefer_final_locals
     - unawaited_futures

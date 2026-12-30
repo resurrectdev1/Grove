@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -100,9 +100,10 @@ class _TreeShareSheetState extends State<_TreeShareSheet> {
     final outputUri = await FilePicker.saveFile(
       dialogTitle: l10n.saveTreeSnapshotDialog,
       fileName: fileName,
-      type: FileType.custom,
-      allowedExtensions: ['png'],
       bytes: bytes,
+      darwinOptions: const DarwinOptions(saveExtensions: ['png']),
+      windowsOptions: const WindowsOptions(saveExtensions: ['png']),
+      linuxOptions: const LinuxOptions(saveExtensions: ['png']),
     );
     if (outputUri != null &&
         !kIsWeb &&

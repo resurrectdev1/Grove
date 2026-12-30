@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -472,8 +472,7 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
                   child: ReorderableListView.builder(
                     padding: EdgeInsets.fromLTRB(16, 0, 16, 24 + bottomPad),
                     itemCount: habits.length,
-                    onReorder: (oldIndex, newIndex) {
-                      if (newIndex > oldIndex) newIndex--;
+                    onReorderItem: (oldIndex, newIndex) {
                       model.reorderHabits(oldIndex, newIndex);
                       HapticFeedback.selectionClick();
                       setSheet(() {});
@@ -1197,9 +1196,10 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
     final Uri? outputUri = await FilePicker.saveFile(
       dialogTitle: l10n.saveGroveBackupDialog,
       fileName: fileName,
-      type: FileType.custom,
-      allowedExtensions: ['json'],
       bytes: bytes,
+      darwinOptions: const DarwinOptions(saveExtensions: ['json']),
+      windowsOptions: const WindowsOptions(saveExtensions: ['json']),
+      linuxOptions: const LinuxOptions(saveExtensions: ['json']),
     );
 
     if (outputUri != null) {
