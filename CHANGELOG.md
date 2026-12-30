@@ -10,6 +10,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 > Changes staged for the next release go here. Move them down when you cut a tag.
 
+### Changed
+
+* Updated to Flutter 3.50.4 and Dart 3.14.4.
+* Updated dependencies to their latest versions.
+* Migrated the app to the `material_ui` package for Flutter 3.50 compatibility.
+* Updated Android build tooling to AGP 9.3.1, Kotlin 2.4.20 and compileSdk 37.
+
 ---
 
 ## [0.8.4] - 2026-11-09
